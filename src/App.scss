@@ -106,14 +106,21 @@ button {
                     width: 2.5rem;
                     border-radius: .3rem;
                     cursor: pointer;
-
+                    transition: all .3s;
                     &.blue {
                         background-color: var(--blue-300);
                     }
 
-                    &:hover .card__bar-hover{
-                        visibility: visible;
-                        opacity: 1;
+                    &:hover {
+                        background-color: hsl(10, 79%, 75%);
+
+                        &.blue {
+                            background-color: hsl(186, 34%, 75%);
+                        }
+                        .card__bar-hover {
+                            visibility: visible;
+                            opacity: 1;
+                        }
                     }
 
                     .card__bar-hover {
