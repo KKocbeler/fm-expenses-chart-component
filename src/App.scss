@@ -59,8 +59,8 @@ button {
 // Card Header
 
 .card {
-    
     min-width: auto;
+    margin: .5rem;
     @media (min-width: 768px) {
         min-width: 470px;
     }
@@ -104,7 +104,7 @@ button {
                 .card__chart-bar {
                     position: relative;
                     background-color: var(--red-500);
-                    width: 2rem;
+                    width: 1.75rem;
                     border-radius: .3rem;
                     cursor: pointer;
                     transition: all .3s;
