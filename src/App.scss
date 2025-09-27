@@ -1,0 +1,180 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: var(--font-size-body);
+}
+
+body {
+    display: grid;
+    place-content: center;
+    min-height: 100vh;
+    font-family: var(--font-body);
+    font-size: 1.125rem;
+    font-weight: var(--font-weight-normal);
+    background-color: var(--red-100);
+}
+
+:root {
+  --red-500: hsl(10, 79%, 65%);
+  --blue-300: hsl(186, 34%, 65%);
+
+  --brown-950: hsl(25, 47%, 15%);
+  --brown-400: hsl(28, 10%, 53%);
+  --red-100: hsl(26, 66%, 93%);
+  --white-100: hsl(30, 22%, 96%);
+
+  --font-body: "DM Sans", sans-serif;
+  --font-size-body: 18px;
+  --font-weight-normal: 400;
+  --font-weight-bold: 700;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+li {
+    list-style-type: none;
+}
+
+a {
+    text-decoration: none;
+}
+
+button {
+    border: none;
+    background-color: transparent;
+    font-size: inherit;
+}
+
+//CARD
+
+// Card Header
+
+.card {
+    
+    min-width: 425px;
+    @media (min-width: 768px) {
+        min-width: 470px;
+    }
+    .card__header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background-color: var(--red-500);
+        padding: 1.5rem;
+        border-radius: 1rem;
+        margin-bottom: 1rem;
+        h1 {
+            font-size: 1rem;
+            color: var(--red-100);
+        }
+
+        p {
+            margin-top: .5rem;
+            font-size: 1.75rem;
+            font-weight: var(--font-weight-bold);
+            color: var(--white-100);
+        }
+    }
+
+    .card__content {
+        background-color: var(--white-100);
+        padding: 1.5rem;
+        border-radius: 1rem;
+        h2 {
+            color: var(--brown-950);
+        }
+
+        .card__chart-list {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-top: 3rem;
+            padding-bottom: 2rem;
+            .card__chart-item {
+                .card__chart-bar {
+                    position: relative;
+                    background-color: var(--red-500);
+                    width: 2.5rem;
+                    border-radius: .3rem;
+                    cursor: pointer;
+
+                    &.blue {
+                        background-color: var(--blue-300);
+                    }
+
+                    &:hover .card__bar-hover{
+                        visibility: visible;
+                        opacity: 1;
+                    }
+
+                    .card__bar-hover {
+                        position: absolute;
+                        top: -2rem; left: 50%;
+                        transform: translateX(-50%);
+                        font-size: .875rem;
+                        font-weight: var(--font-weight-bold);
+                        background-color: var(--brown-950);
+                        color: var(--red-100);
+                        padding: .2rem .4rem;
+                        border-radius: .2rem;
+                        transition: all .3s;
+                        visibility: hidden;
+                        opacity: 0;
+                    }
+                }
+
+                .card__chart-day {
+                    text-align: center;
+                    margin-top: .4rem;
+                    font-size: .875rem;
+                    color: var(--brown-400);
+                }
+            }
+        }
+
+        .card__footer {
+            padding-top: 2rem;
+            border-top: 1px solid var(--red-100);
+            .card__total {
+                .card__total-label {
+                    color: var(--brown-400);
+                    font-size: 1rem;
+                }
+
+                .card__total-wrapper {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+
+                    .card__total-amount {
+                        font-size: 2.5rem;
+                        font-weight: var(--font-weight-bold);
+                        color: var(--brown-950);
+                    }
+
+                    .card__comparison {
+                        text-align: end;
+                        font-size: .925rem;
+                        span {
+                            color: var(--brown-950);
+                        }
+
+                        p {
+                            color: var(--brown-400);
+                        }
+                    }
+                }
+            }
+
+        }
+    }
+}
